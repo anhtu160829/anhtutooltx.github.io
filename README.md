@@ -12,7 +12,6 @@ body{
   background:linear-gradient(270deg,red,orange,yellow,green,cyan,blue,violet);
   background-size:1400% 1400%;
   animation:rainbow 18s ease infinite;
-  color:#fff;
 }
 @keyframes rainbow{
   0%{background-position:0% 50%}
@@ -25,22 +24,47 @@ h1{
   font-size:34px;
   margin:14px 0;
   letter-spacing:2px;
-  color:transparent;
-  background:linear-gradient(#fff,#ffd700);
-  -webkit-background-clip:text;
-  -webkit-text-stroke:1px white;
+  color:#000;
 }
 .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
-.tab{padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid #fff;cursor:pointer;font-weight:bold}
-.tab.active{background:#ffd700;color:#000}
-.card{max-width:520px;margin:0 auto 20px;background:rgba(0,0,0,.45);border-radius:18px;padding:18px;border:1px solid #fff;display:none}
+.tab{padding:10px 16px;border-radius:12px;background:#fff;border:2px solid #000;cursor:pointer;font-weight:bold;color:#000}
+.tab.active{background:#ffd700}
+.card{
+  max-width:520px;
+  margin:0 auto 20px;
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  border:2px solid #000;
+  display:none;
+  color:#000;
+}
 .card.active{display:block}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-td{padding:6px;border-bottom:1px dashed rgba(255,255,255,.5)}
-input,button{width:100%;padding:10px;border-radius:10px;border:none;margin-top:6px}
-button{background:#ffd700;font-weight:bold;cursor:pointer}
-.history{margin-top:10px;font-size:12px;max-height:200px;overflow:auto}
-.history div{border-bottom:1px dotted rgba(255,255,255,.4);padding:2px 0}
+.row{margin:6px 0;font-size:15px}
+.label{font-weight:bold}
+.value{margin-left:6px}
+input,button{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:2px solid #000;
+  margin-top:6px;
+}
+button{
+  background:#ffd700;
+  font-weight:bold;
+  cursor:pointer;
+}
+.history{
+  margin-top:10px;
+  font-size:12px;
+  max-height:200px;
+  overflow:auto;
+}
+.history div{
+  border-bottom:1px dotted #000;
+  padding:2px 0;
+}
 </style>
 </head>
 
@@ -53,44 +77,47 @@ button{background:#ffd700;font-weight:bold;cursor:pointer}
   <div class="tab" onclick="openTab('sunwin')">SUNWIN</div>
 </div>
 
+<!-- SICBO -->
 <div id="sicbo" class="card active">
 <h2>🎲 SICBO AI</h2>
 <input id="sicbo_md5" placeholder="Dán MD5 32 ký tự hex">
 <button onclick="analyzeSicbo()">PHÂN TÍCH</button>
-<table>
-<tr><td>Dự đoán</td><td id="sb_pred">--</td></tr>
-<tr><td>Vị lót</td><td id="sb_lot">--</td></tr>
-<tr><td>Entropy</td><td id="sb_ent">--</td></tr>
-<tr><td>Deep</td><td id="sb_deep">--</td></tr>
-</table>
+
+<div class="row"><span class="label">Dự đoán:</span><span class="value" id="sb_pred">--</span></div>
+<div class="row"><span class="label">Vị lót:</span><span class="value" id="sb_lot">--</span></div>
+<div class="row"><span class="label">Entropy:</span><span class="value" id="sb_ent">--</span></div>
+<div class="row"><span class="label">Deep:</span><span class="value" id="sb_deep">--</span></div>
+
 <div class="history" id="sb_history"></div>
 </div>
 
+<!-- CHẴN LẺ -->
 <div id="chanle" class="card">
 <h2>🔐 CHẴN / LẺ AI</h2>
 <input id="cl_md5" placeholder="Dán MD5 32 ký tự hex">
 <button onclick="analyzeChanLe()">PHÂN TÍCH</button>
-<table>
-<tr><td>Kết quả</td><td id="cl_res">--</td></tr>
-<tr><td>Vị lót</td><td id="cl_lot">--</td></tr>
-<tr><td>Tỉ lệ</td><td id="cl_conf">--</td></tr>
-<tr><td>Lời khuyên</td><td id="cl_adv">--</td></tr>
-</table>
+
+<div class="row"><span class="label">Kết quả:</span><span class="value" id="cl_res">--</span></div>
+<div class="row"><span class="label">Vị lót:</span><span class="value" id="cl_lot">--</span></div>
+<div class="row"><span class="label">Tỉ lệ:</span><span class="value" id="cl_conf">--</span></div>
+<div class="row"><span class="label">Lời khuyên:</span><span class="value" id="cl_adv">--</span></div>
+
 <div class="history" id="cl_history"></div>
 </div>
 
+<!-- SUNWIN -->
 <div id="sunwin" class="card">
 <h2>🎰 SUNWIN AI</h2>
-<table>
-<tr><td>Phiên hiện tại</td><td id="phien">--</td></tr>
-<tr><td>Phiên dự đoán</td><td id="phien_next">--</td></tr>
-<tr><td>Xúc xắc</td><td id="xx">--</td></tr>
-<tr><td>Tổng</td><td id="tong">--</td></tr>
-<tr><td>Kết quả</td><td id="ketqua">--</td></tr>
-<tr><td>Dự đoán</td><td id="dudoan">--</td></tr>
-<tr><td>Cầu</td><td id="sw_cau">--</td></tr>
-<tr><td>Đánh giá</td><td id="sw_rs">--</td></tr>
-</table>
+
+<div class="row"><span class="label">Phiên hiện tại:</span><span class="value" id="phien">--</span></div>
+<div class="row"><span class="label">Phiên dự đoán:</span><span class="value" id="phien_next">--</span></div>
+<div class="row"><span class="label">Xúc xắc:</span><span class="value" id="xx">--</span></div>
+<div class="row"><span class="label">Tổng:</span><span class="value" id="tong">--</span></div>
+<div class="row"><span class="label">Kết quả:</span><span class="value" id="ketqua">--</span></div>
+<div class="row"><span class="label">Dự đoán:</span><span class="value" id="dudoan">--</span></div>
+<div class="row"><span class="label">Cầu:</span><span class="value" id="sw_cau">--</span></div>
+<div class="row"><span class="label">Đánh giá:</span><span class="value" id="sw_rs">--</span></div>
+
 <div class="history" id="sw_history"></div>
 </div>
 
@@ -119,7 +146,7 @@ async function loadSunwin(){
     ketqua.innerText = d.ket_qua;
     dudoan.innerText = d.du_doan;
 
-    const rs = (d.ket_qua === d.du_doan) ? "✅ THẮNG" : "❌ THUA";
+    const rs = (d.ket_qua === d.du_doan) ? "THẮNG" : "THUA";
     sw_rs.innerText = rs;
 
     swHistory.unshift(`#${d.phien} | ${d.du_doan} → ${rs}`);
@@ -127,7 +154,6 @@ async function loadSunwin(){
     sw_history.innerHTML = swHistory.map(x=>`<div>${x}</div>`).join("");
   }catch{}
 }
-
 setInterval(loadSunwin,3000);
 loadSunwin();
 </script>
